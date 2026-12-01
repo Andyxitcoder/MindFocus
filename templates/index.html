@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mente em Foco</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span> Mente em Foco</a>
+  <span class="top-note">Autoconhecimento • Acolhimento</span>
+</header>
+
+<main class="container">
+  <section id="home" class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">UM ESPAÇO DE ACOLHIMENTO</span>
+      <h1>Conheça suas emoções.<br><em>Compreenda sua mente.</em></h1>
+      <p>Um espaço educativo para refletir sobre sentimentos e conversar anonimamente com alguém disposto a ouvir.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="showApp()">Começar agora <span>→</span></button>
+        <span class="privacy-note">✦ Sem cadastro e sem nome</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+      <div class="art-card">
+        <div class="art-spark">✦</div>
+        <div class="art-title">Como você está<br>se sentindo hoje?</div>
+        <div class="faces"><span>☺</span><span>☻</span><span>☹</span></div>
+        <small>Seu sentimento merece atenção.</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="welcome-row">
+      <div><span class="eyebrow">SEU ESPAÇO</span><h2>O que você precisa hoje?</h2></div>
+      <span class="anonymous-pill">✦ Acesso anônimo</span>
+    </div>
+    <div class="dashboard-grid">
+      <button class="feature-card" onclick="openPanel('mood')"><span class="feature-icon peach">☼</span><b>Termômetro emocional</b><small>Reconheça como está se sentindo.</small><span class="card-arrow">→</span></button>
+      <button class="feature-card" onclick="openPanel('journal')"><span class="feature-icon lilac">✎</span><b>Diário emocional</b><small>Registre pensamentos e acontecimentos.</small><span class="card-arrow">→</span></button>
+      <button class="feature-card" onclick="openPanel('reflection')"><span class="feature-icon mint">❋</span><b>Espaço de reflexão</b><small>Explore perguntas para se conhecer melhor.</small><span class="card-arrow">→</span></button>
+      <button class="feature-card" onclick="openPanel('support')"><span class="feature-icon blue">♡</span><b>Rede de acolhimento</b><small>Converse anonimamente com um colega.</small><span class="card-arrow">→</span></button>
+    </div>
+    <div class="safety-strip"><span>♡</span><div><b>Você não precisa passar por tudo sozinho.</b><small>Este espaço é educativo e não substitui apoio psicológico profissional.</small></div></div>
+  </section>
+
+  <section id="panel" class="panel hidden">
+    <button class="back-link" onclick="backToDashboard()">← Voltar ao início</button>
+    <div id="panel-content"></div>
+  </section>
+</main>
+
+<footer><span>MENTE EM FOCO</span><span>Um espaço de escuta, respeito e autoconhecimento.</span></footer>
+
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
